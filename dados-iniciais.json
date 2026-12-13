@@ -1,0 +1,195 @@
+{
+  "subjects": [
+    {
+      "id": "subject-portugues",
+      "name": "Português",
+      "frequency": 5,
+      "color": "#f28c28"
+    },
+    {
+      "id": "subject-matematica",
+      "name": "Matemática",
+      "frequency": 3,
+      "color": "#4b8bd8"
+    },
+    {
+      "id": "subject-direito-penal",
+      "name": "Direito Penal",
+      "frequency": 3,
+      "color": "#e6c229"
+    },
+    {
+      "id": "subject-redacao",
+      "name": "Redação",
+      "frequency": 3,
+      "color": "#8b72cf"
+    },
+    {
+      "id": "subject-raciocinio-logico",
+      "name": "Raciocínio Lógico",
+      "frequency": 4,
+      "color": "#63ad65"
+    },
+    {
+      "id": "subject-direito-administrativo",
+      "name": "Direito Administrativo",
+      "frequency": 3,
+      "color": "#b8c94a"
+    },
+    {
+      "id": "subject-informatica",
+      "name": "Informática",
+      "frequency": 3,
+      "color": "#36a66a"
+    },
+    {
+      "id": "subject-direito-constitucional",
+      "name": "Direito Constitucional",
+      "frequency": 2,
+      "color": "#f5b8d2"
+    },
+    {
+      "id": "subject-legislacao-interna",
+      "name": "Legislação Interna",
+      "frequency": 1,
+      "color": "#d58a42"
+    },
+    {
+      "id": "subject-processo-civil",
+      "name": "Processo Civil",
+      "frequency": 2,
+      "color": "#ec78a8"
+    },
+    {
+      "id": "subject-processo-penal",
+      "name": "Processo Penal",
+      "frequency": 2,
+      "color": "#e85aa8"
+    },
+    {
+      "id": "subject-atualidades-e-pcd",
+      "name": "Atualidades e PCD",
+      "frequency": 1,
+      "color": "#38a6a6"
+    },
+    {
+      "id": "subject-normas-da-corregedoria",
+      "name": "Normas da Corregedoria",
+      "frequency": 1,
+      "color": "#8b9bb5"
+    }
+  ],
+  "studies": [],
+  "reviews": [],
+  "settings": {
+    "intervals": [
+      1,
+      7,
+      30
+    ],
+    "cycleOrder": [
+      "subject-portugues",
+      "subject-matematica",
+      "subject-direito-penal",
+      "subject-redacao",
+      "subject-raciocinio-logico",
+      "subject-direito-administrativo",
+      "subject-portugues",
+      "subject-informatica",
+      "subject-direito-constitucional",
+      "subject-matematica",
+      "subject-direito-penal",
+      "subject-legislacao-interna",
+      "subject-portugues",
+      "subject-raciocinio-logico",
+      "subject-processo-civil",
+      "subject-redacao",
+      "subject-informatica",
+      "subject-direito-administrativo",
+      "subject-matematica",
+      "subject-processo-penal",
+      "subject-atualidades-e-pcd",
+      "subject-portugues",
+      "subject-raciocinio-logico",
+      "subject-direito-penal",
+      "subject-redacao",
+      "subject-informatica",
+      "subject-direito-constitucional",
+      "subject-portugues",
+      "subject-direito-administrativo",
+      "subject-processo-civil",
+      "subject-raciocinio-logico",
+      "subject-processo-penal",
+      "subject-normas-da-corregedoria"
+    ],
+    "cyclePosition": 0,
+    "cycleVersion": 6,
+    "cycleStartDate": "",
+    "cycleCalendarDays": {},
+    "currentCycleBlockKey": "",
+    "dailySlots": 3,
+    "testDate": ""
+  },
+  "cycleDays": [
+    [
+      "Português",
+      "Matemática",
+      "Direito Penal"
+    ],
+    [
+      "Redação",
+      "Raciocínio Lógico",
+      "Direito Administrativo"
+    ],
+    [
+      "Português",
+      "Informática",
+      "Direito Constitucional"
+    ],
+    [
+      "Matemática",
+      "Direito Penal",
+      "Legislação Interna"
+    ],
+    [
+      "Português",
+      "Raciocínio Lógico",
+      "Processo Civil"
+    ],
+    [
+      "Redação",
+      "Informática",
+      "Direito Administrativo"
+    ],
+    [
+      "Matemática",
+      "Processo Penal",
+      "Atualidades e PCD"
+    ],
+    [
+      "Português",
+      "Raciocínio Lógico",
+      "Direito Penal"
+    ],
+    [
+      "Redação",
+      "Informática",
+      "Direito Constitucional"
+    ],
+    [
+      "Português",
+      "Direito Administrativo",
+      "Processo Civil"
+    ],
+    [
+      "Raciocínio Lógico",
+      "Processo Penal",
+      "Normas da Corregedoria"
+    ]
+  ],
+  "metadata": {
+    "app": "Revisa",
+    "version": 10,
+    "purpose": "Configuração inicial importável: matérias, cores, frequências e ordem aprovada do ciclo de 11 dias; sem estudos, revisões ou data simulada."
+  }
+}
