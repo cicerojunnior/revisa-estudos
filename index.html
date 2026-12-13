@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#465fc7">
+<title>Revisa — Planejador de estudos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">R</div><div><h1>Revisa</h1><p>Seu ciclo de estudos e calendário de revisões</p></div></div>
+    <div class="header-actions"><span class="local-tag">● Salvo neste Chrome</span></div>
+  </header>
+  <nav class="tabs" aria-label="Navegação">
+    <button class="tab active" data-page="home">Visão geral</button>
+    <button class="tab" data-page="calendar">Calendário</button>
+    <button class="tab" data-page="cycle">Ciclo de estudos</button>
+    <button class="tab" data-page="subjects">Matérias</button>
+    <button class="tab" data-page="settings">Configurações</button>
+  </nav>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="page-head"><div><h2>Visão geral</h2><p id="todayLabel">Acompanhe o que precisa ser estudado e revisado.</p></div><button class="btn" data-go="calendar">Abrir calendário →</button></div>
+      <div class="grid stats">
+        <div class="stat blue"><div class="label">Revisões para hoje</div><div class="number" id="statToday">0</div><div class="hint">Inclui revisões atrasadas? Não</div></div>
+        <div class="stat red"><div class="label">Revisões atrasadas</div><div class="number" id="statOverdue">0</div><div class="hint">Pendências anteriores a hoje</div></div>
+        <div class="stat orange"><div class="label">Próximos 7 dias</div><div class="number" id="statWeek">0</div><div class="hint">Revisões futuras agendadas</div></div>
+        <div class="stat green"><div class="label">Estudos concluídos</div><div class="number" id="statDone">0</div><div class="hint">Total registrado no sistema</div></div>
+      </div>
+      <div class="grid cols">
+        <div class="panel"><div class="panel-head"><h3>Revisões pendentes</h3><span class="pill orange" id="reviewCountLabel">0 pendentes</span></div><div id="todayReviews" class="event-list"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Estudos de hoje</h3><span class="subtle" id="studyCountLabel">0 estudos</span></div><div id="todayStudies" class="event-list"></div><div style="margin-top:14px"><button class="btn small" data-go="cycle">Ver ciclo completo →</button></div></div>
+      </div>
+      <div class="home-bottom-grid">
+        <div class="panel performance-panel"><div class="panel-head"><h3>Desempenho por matéria</h3><span class="subtle" id="performanceSummary">Acompanhamento dos estudos e revisões</span></div><div class="subject-performance-grid" id="subjectPerformance"></div></div>
+        <div class="panel upcoming-reviews-panel"><div class="panel-head"><h3>Próximas revisões</h3><span class="subtle">Agenda dos próximos dias</span></div><div id="upcomingReviews" class="event-list"></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <div class="page-head"><div><h2>Calendário <span class="info-tip info-tip-small" tabindex="0" aria-label="Sobre os calendários">i<span class="tip-text">Alterne entre o calendário de revisões, que mostra cada revisão agendada, e o calendário do ciclo, que mostra os blocos de três matérias registrados.</span></span></h2><p>Acompanhe estudos realizados, revisões e os dias do ciclo que já foram iniciados.</p></div></div>
+      <div class="calendar-view-switch" role="tablist" aria-label="Visualização do calendário">
+        <button class="calendar-view-tab active" type="button" data-calendar-view="cycle" role="tab" aria-selected="true">Calendário do ciclo</button>
+        <button class="calendar-view-tab" type="button" data-calendar-view="reviews" role="tab" aria-selected="false">Calendário de revisões</button>
+      </div>
+      <div class="grid calendar-layout">
+        <div class="panel calendar-panel"><div class="calendar-toolbar"><button class="btn small" id="prevMonth">‹</button><div class="month-title" id="monthTitle"></div><div class="month-controls"><button class="btn small" id="todayMonth">Hoje</button><button class="btn small" id="nextMonth">›</button></div></div><div class="weekdays"><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div></div><div class="calendar-grid" id="calendarGrid"></div><div id="cycleCalendarHint" class="calendar-legend-strip" aria-label="Legenda do calendário do ciclo"><div class="calendar-legend-heading">Legenda</div><div class="calendar-legend-items"><div class="calendar-legend-item"><span class="legend-dots"><i></i><i></i><i></i></span><span><strong>Pontos coloridos</strong><small>Matérias registradas</small></span></div><div class="calendar-legend-item"><span class="legend-outline complete"></span><span><strong>Borda verde</strong><small>Três sessões concluídas</small></span></div><div class="calendar-legend-item"><span class="legend-outline partial"></span><span><strong>Borda vermelha</strong><small>Bloco incompleto</small></span></div></div></div></div>
+        <div class="panel"><div class="agenda-date"><div><div class="subtle" id="agendaKicker">Compromissos do dia</div><div class="selected-date" id="selectedDateLabel"></div></div><button class="btn small" id="addReviewForDay">＋ Revisão avulsa</button></div><div id="selectedAgenda" class="event-list"></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-cycle">
+      <div class="page-head"><div><h2>Ciclo de estudos <span class="info-tip info-tip-small" tabindex="0" aria-label="Sobre o ciclo">i<span class="tip-text">Cada bloco reúne três matérias. O ciclo só avança quando você registra as sessões. Dias sem estudo não pulam matérias. A sequência padrão tem 33 sessões distribuídas em 11 dias.</span></span></h2></div></div>
+      <div class="panel cycle-overview-panel">
+        <div class="cycle-summary" id="cycleSummary"></div>
+      </div>
+      <div class="panel cycle-next-panel" style="margin-top:16px"><div class="panel-head"><h3>Próximas sessões</h3><div class="settings-actions"><span class="subtle" id="cycleRange">Ciclo contínuo</span><span class="pill blue">3 matérias por dia</span></div></div><div id="cyclePlan"></div></div>
+      <div class="panel cycle-editor-panel" style="margin-top:16px">
+        <div class="panel-head"><div><h3>Ordem do ciclo</h3><p class="help" style="margin:3px 0 0">Personalize a sequência quando quiser.</p></div><div class="settings-actions"><span class="pill blue" id="cycleEditorCount">33 sessões · 11 dias</span><button class="btn" id="toggleCycleEditor" type="button" aria-expanded="false">Mostrar lista da sequência</button></div></div>
+        <div id="cycleEditorPanel" class="hidden">
+          <p class="help" style="margin:0 0 12px">Segure o ícone de arrastar e mova uma matéria verticalmente. A cada três sessões começa um novo dia do ciclo. O × remove apenas aquela aparição.</p>
+          <div class="cycle-add-row"><select id="cycleAddSubject" aria-label="Matéria para adicionar à sequência"><option value="">Adicionar matéria à sequência...</option></select><button class="btn primary" id="cycleAddSession" type="button">＋ Adicionar sessão</button></div>
+          <div class="cycle-editor-list" id="cycleEditorList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-subjects">
+      <div class="page-head"><div><h2>Matérias <span class="info-tip info-tip-small" tabindex="0" aria-label="Sobre as matérias">i<span class="tip-text">Cadastre e personalize as disciplinas. A frequência define quantas vezes cada matéria aparece no ciclo, e a cor é reutilizada nas demais guias.</span></span></h2><p>Confira e ajuste quantas vezes cada disciplina aparece em uma volta completa do ciclo.</p></div></div>
+      <div class="grid two-panels">
+        <div class="panel">
+          <div class="panel-head"><h3>Adicionar matérias</h3></div>
+          <form id="bulkForm">
+            <div class="field">
+              <label>Adicionar matérias <span class="info-tip info-tip-small" tabindex="0" aria-label="Formato de cadastro">i<span class="tip-text">Digite uma matéria em cada campo. Pressione Enter para criar o próximo campo; a cor é automática e pode ser personalizada individualmente.</span></span></label>
+              <p class="help">Digite uma matéria por campo. Pressione Enter para criar o próximo campo. A cor é automática, mas pode ser personalizada em cada linha.</p>
+              <div id="bulkEntryList" class="bulk-entry-list"></div>
+              <div class="bulk-entry-actions">
+                <button class="btn tonal" type="button" id="addBulkEntry">＋ Outra matéria</button>
+                <button class="btn primary" type="submit">Adicionar ao cadastro</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="panel subjects-manage-panel">
+          <div class="panel-head subjects-list-panel-head"><div><h3>Minhas matérias</h3><span class="pill blue" id="subjectCount">0 matérias</span></div><button class="btn small" id="toggleSubjectManage" type="button" aria-expanded="false">Gerenciar</button></div>
+          <div class="subject-bulk-toolbar hidden" id="subjectBulkToolbar">
+            <label class="subject-select-all"><input type="checkbox" id="selectAllSubjects"> Selecionar todas</label>
+            <span class="subtle" id="selectedSubjectCount">0 selecionadas</span>
+            <div class="subject-bulk-actions"><button class="btn small danger" id="deleteSelectedSubjects" type="button" disabled>Excluir selecionadas</button><button class="btn small ghost" id="cancelSubjectManage" type="button">Cancelar</button></div>
+          </div>
+          <div class="subject-list-head" id="subjectListHead"><span>Matéria</span><span title="Número de aparições em uma volta completa do ciclo">Sessões/ciclo</span><span></span></div>
+          <div class="subject-list" id="subjectList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-head"><div><h2>Configurações e backup <span class="info-tip info-tip-small" tabindex="0" aria-label="Sobre as configurações">i<span class="tip-text">Ajuste os intervalos automáticos de revisão e importe ou exporte uma cópia dos seus dados.</span></span></h2><p>Personalize os intervalos de revisão e proteja seus dados.</p></div></div>
+      <div class="grid two-panels">
+        <div class="panel"><div class="panel-head"><h3>Intervalos automáticos</h3></div><div class="notice">Ao concluir um estudo, o Revisa cria revisões automaticamente com base nestes intervalos, contados a partir do dia em que você concluiu o estudo.</div>
+          <div class="settings-row"><div class="settings-label"><b>Primeira revisão</b><span>Ex.: no dia seguinte</span></div><label><input id="interval1" type="number" min="1" max="365"> <span class="help">dias</span></label></div>
+          <div class="settings-row"><div class="settings-label"><b>Segunda revisão</b><span>Ex.: uma semana depois</span></div><label><input id="interval2" type="number" min="1" max="365"> <span class="help">dias</span></label></div>
+          <div class="settings-row"><div class="settings-label"><b>Terceira revisão</b><span>Ex.: um mês depois</span></div><label><input id="interval3" type="number" min="1" max="365"> <span class="help">dias</span></label></div>
+          <div style="margin-top:14px"><button class="btn primary" id="saveSettings">Salvar configurações</button></div>
+        </div>
+        <div class="panel test-date-panel"><div class="panel-head"><h3>Data atual para testes</h3><span class="pill blue">Modo de teste</span></div><p class="help">Defina uma data simulada para testar o preenchimento do calendário, as sessões e as revisões. Enquanto estiver ativa, o Revisa usa esta data no lugar da data do Chrome.</p><div class="field"><label for="testDate">Data considerada como hoje</label><input id="testDate" type="date"></div><div class="settings-actions" style="margin-top:12px"><button class="btn primary" id="applyTestDate" type="button">Aplicar data de teste</button><button class="btn tonal" id="clearTestDate" type="button">Usar data do Chrome</button></div><div class="test-date-status" id="effectiveDateLabel" aria-live="polite"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Dados e privacidade</h3></div><div class="notice"><strong>Uso local:</strong> seus dados ficam neste navegador, neste perfil do Chrome. Não há conta, servidor ou sincronização automática. Limpar os dados do navegador pode apagar o planejamento.</div><div class="settings-actions"><button class="btn primary" id="exportData">Exportar backup (.json)</button><button class="btn" id="importButton">Importar backup</button><input class="hidden" type="file" id="importFile" accept=".json,application/json"></div><div style="height:1px;background:var(--line);margin:18px 0"></div><button class="btn danger" id="resetData">Apagar todos os dados</button><p class="help" style="margin-top:9px">Recomendação: exporte um backup de tempos em tempos, especialmente antes de limpar o navegador ou trocar de computador.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>Revisa · <strong>Planejamento pessoal de estudos</strong> · Funciona localmente no Chrome</footer>
+</div>
+
+<div class="modal-backdrop" id="studyModal">
+  <div class="modal"><div class="modal-head"><h3 id="studyModalTitle">Registrar próxima sessão</h3><button class="btn small ghost" id="closeStudy">✕</button></div>
+    <form id="studyForm"><div class="form-grid"><div class="field full"><label>Matéria da sessão</label><div class="locked-subject-display" id="studySubjectDisplay">—</div><input type="hidden" id="studySubject" required></div><div class="field"><label for="studyDate">Data deste estudo</label><input type="date" id="studyDate" required><span class="help hidden" id="cycleDateNote">A data selecionada registra o dia real do ciclo. Dias sem estudo não criam datas vazias.</span></div><div class="field"><label for="studyTopic">Conteúdo estudado</label><input id="studyTopic" placeholder="Ex.: atos administrativos"></div><div class="field full"><label for="studyNotes">Observações (opcional)</label><textarea id="studyNotes" placeholder="Anotações, dificuldades ou páginas..." style="min-height:75px"></textarea></div></div><div class="notice" style="margin-top:13px">Ao salvar, as revisões serão programadas automaticamente conforme os intervalos configurados.</div><div class="modal-foot"><button type="button" class="btn" id="cancelStudy">Cancelar</button><button type="submit" class="btn primary" id="studySubmit">Concluir sessão e avançar ciclo</button></div></form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reviewModal">
+  <div class="modal"><div class="modal-head"><h3>Agendar revisão avulsa</h3><button class="btn small ghost" id="closeReview">✕</button></div>
+    <form id="reviewForm"><div class="form-grid"><div class="field full"><label for="reviewSubject">Matéria</label><select id="reviewSubject" required></select></div><div class="field"><label for="reviewDate">Data da revisão</label><input type="date" id="reviewDate" required></div><div class="field"><label for="reviewTopic">Conteúdo</label><input id="reviewTopic" placeholder="Assunto da revisão"></div></div><div class="modal-foot"><button type="button" class="btn" id="cancelReview">Cancelar</button><button type="submit" class="btn primary">Agendar revisão</button></div></form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cycleFitModal" aria-hidden="true">
+  <div class="modal cycle-fit-modal" role="dialog" aria-modal="true" aria-labelledby="cycleFitTitle">
+    <div class="modal-head"><div><h3 id="cycleFitTitle">Adicionar matéria ao ciclo</h3><p class="subtle" id="cycleFitSubtitle">Escolha como encaixar esta matéria na sequência.</p></div><button class="btn small ghost" id="closeCycleFit" type="button" aria-label="Fechar">✕</button></div>
+    <div class="cycle-fit-subject"><strong id="cycleFitSubjectName">Nova matéria</strong><span class="pill blue" id="cycleFitCurrentWeight">Peso atual: 0</span></div>
+    <div class="field cycle-fit-weight"><label for="cycleFitFrequency">Peso desejado no ciclo (aparições)</label><input id="cycleFitFrequency" type="number" min="1" max="30" value="1"><span class="help">Esse número também será atualizado na aba Matérias.</span></div>
+    <div class="cycle-fit-options">
+      <button class="btn" type="button" id="fitAppendBtn">Adicionar ao final</button>
+      <button class="btn primary" type="button" id="fitBalanceBtn">Ver como fechar blocos de 3</button>
+    </div>
+    <section class="cycle-fit-balance" id="cycleFitBalance">
+      <div class="cycle-fit-summary" id="cycleFitSummary"></div>
+      <p class="help">Escolha de quais matérias retirar aparições para fechar blocos completos. O peso atual de cada uma aparece como referência. A nova sequência será redistribuída automaticamente conforme os pesos finais.</p>
+      <div class="cycle-fit-removals" id="cycleFitRemovals"></div>
+      <div class="cycle-fit-validation" id="cycleFitValidation" aria-live="polite"></div>
+      <button class="btn primary" type="button" id="applyBalancedCycle">Aplicar distribuição equilibrada</button>
+    </section>
+    <div class="cycle-fit-footer"><button class="btn ghost" type="button" id="fitLeaveInactive">Manter cadastrada, fora do ciclo</button><span class="help">Você continua podendo incluí-la depois.</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-message" id="toastMessage"></span><button type="button" class="toast-action hidden" id="toastAction"></button></div>
+
+<script src="script.js"></script>
+</body>
+</html>
