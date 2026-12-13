@@ -1,0 +1,31 @@
+REVISA — VERSÃO 10
+
+Arquivos:
+- index.html: estrutura principal.
+- style.css: aparência Material 3, responsividade e animações.
+- script.js: ciclo, revisões, calendários, painel e data simulada.
+- dados-iniciais.json: cadastro padrão de matérias, cores, pesos e ciclo de 11 dias, sem estudos nem revisões.
+
+NOVIDADES DESTA VERSÃO
+1. Alternância entre Calendário do ciclo e Calendário de revisões com transição deslizante, no estilo de um controle liga/desliga.
+2. Legenda compacta integrada ao painel do calendário e intitulada apenas “Legenda”.
+3. Removidos textos que estavam tachados para avaliação.
+4. Guia Visão geral reorganizada: Desempenho por matéria e Próximas revisões aparecem lado a lado em telas largas e empilhados no celular.
+5. Configurações inclui “Data atual para testes”. Ao aplicar uma data, o sistema passa a utilizá-la como hoje em todo o aplicativo. “Usar data do Chrome” restaura a data real.
+6. Revisões automáticas normais, adiadas e avulsas têm identificadores visuais diferentes.
+7. Uma revisão automática só pode ser adiada uma vez. Após adiar, o cartão oferece “Desfazer adiamento”; a notificação também oferece desfazer. Ao desfazer, a revisão retorna à data original.
+8. Revisões avulsas não têm opção de adiamento; podem ser concluídas na data definida ou removidas. A remoção oferece desfazer pela notificação.
+9. Botões de conclusão só ficam ativos na data correspondente definida como hoje. Datas futuras e passadas ficam bloqueadas; para testar outra data, altere “Data atual para testes” em Configurações.
+10. “Estudos de hoje” na Visão geral é apenas informativo, sem botão de desfazer.
+
+DADOS DE TESTE
+- Cada nova versão usa uma chave localStorage própria e inicia sem estudos, revisões ou progresso concluído.
+- As 13 matérias, cores, frequências e sequência padrão de 11 dias são recriadas automaticamente.
+- dados-iniciais.json é uma referência/backup inicial importável.
+- Recarregar a mesma versão não limpa os dados; publicar/abrir uma nova versão começa com armazenamento próprio.
+
+CICLO PADRÃO
+11 dias, 33 sessões, três matérias por dia, na ordem aprovada.
+
+COMO ABRIR
+Extraia todos os arquivos na mesma pasta e abra index.html no Chrome.
